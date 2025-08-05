@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>食安识嘌呤 - 智能食物嘌呤含量分析工具</title>
+    
+    <meta name="description" content="通过AI图像识别技术，快速分析食物照片中的嘌呤含量，为高尿酸和痛风患者提供健康饮食指导">
+    <meta name="keywords" content="嘌呤检测,食物分析,痛风饮食,高尿酸,健康管理,AI识别">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="食安识嘌呤 - 智能食物嘌呤含量分析工具">
+    <meta property="og:description" content="通过AI图像识别技术，快速分析食物照片中的嘌呤含量">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="食安识嘌呤 - 智能食物嘌呤含量分析工具">
+    <meta name="twitter:description" content="通过AI图像识别技术，快速分析食物照片中的嘌呤含量">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Predefined Tailwind CSS, use it as needed, or update base on your -->
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #059669;
+            --secondary-color: #10b981;
+            --danger-color: #dc2626;
+            --warning-color: #f59e0b;
+            --success-color: #059669;
+            --high-purine-color: #8b0000;
+            --medium-purine-color: #ff0000;
+            --low-purine-color: #059669;
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors;
+        }
+        
+        .btn-secondary {
+            @apply bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors;
+        }
+        
+        .upload-area {
+            @apply border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[var(--primary-color)] transition-colors;
+        }
+        
+        .food-card {
+            @apply bg-white rounded-lg shadow-md p-4 border-l-4;
+        }
+        
+        .high-purine {
+            @apply border-l-[var(--high-purine-color)];
+        }
+        
+        .medium-purine {
+            @apply border-l-[var(--medium-purine-color)];
+        }
+        
+        .low-purine {
+            @apply border-l-[var(--low-purine-color)];
+        }
+    }
+
+    @layer utilities {
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    }
+    </style>
+
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/UploadArea.js"></script>
+    <script type="text/babel" src="components/LoadingSpinner.js"></script>
+    <script type="text/babel" src="components/ResultDisplay.js"></script>
+    <script type="text/babel" src="components/FoodCard.js"></script>
+    <script type="text/babel" src="utils/aiAnalyzer.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
